@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>السيرة الذاتية - سالم كمون - Vibe Coding</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
@@ -32,7 +32,6 @@
       padding: 2rem;
       position: relative;
       overflow-x: hidden;
-      text-align: right;
     }
 
     .bg-shape {
@@ -45,17 +44,17 @@
     .shape-1 {
       width: 420px; height: 420px;
       background: rgba(79, 70, 229, 0.13);
-      top: -120px; right: -120px;
+      top: -120px; left: -120px;
     }
     .shape-2 {
       width: 480px; height: 480px;
       background: rgba(14, 165, 233, 0.13);
-      bottom: -140px; left: -140px;
+      bottom: -140px; right: -140px;
       animation-delay: -6s;
     }
     @keyframes float {
       0% { transform: translate(0, 0) rotate(0deg); }
-      100% { transform: translate(-40px, 40px) rotate(-8deg); }
+      100% { transform: translate(40px, 40px) rotate(8deg); }
     }
 
     .cv-container {
@@ -104,7 +103,7 @@
       font-size: 2.8rem;
       color: var(--primary);
       font-weight: 700;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Outfit', sans-serif;
     }
 
     h1 {
@@ -168,7 +167,7 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .section-title i { color: var(--primary); }
+    .section-title i { color: var(--primary); margin-left: 0.5rem; margin-right: 0; }
 
     .skills-container { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
@@ -181,6 +180,7 @@
       font-weight: 500;
       color: var(--text-main);
       transition: all 0.25s ease;
+      font-family: 'Outfit', sans-serif;
     }
     .skill-tag:hover {
       background: var(--primary);
@@ -193,8 +193,6 @@
     .skill-category:last-child { margin-bottom: 0; }
     .skill-category-title {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
       color: var(--text-muted);
       margin-bottom: 0.45rem;
       font-weight: 600;
@@ -266,6 +264,7 @@
       border-radius: 16px;
       display: inline-block;
       margin-bottom: 0.4rem;
+      font-family: 'Outfit', sans-serif;
     }
 
     .timeline-title {
@@ -292,10 +291,14 @@
       padding: 0.7rem 1rem;
       background: rgba(79, 70, 229, 0.05);
       border-right: 3px solid var(--primary);
+      border-left: none;
       border-radius: 6px;
       font-size: 0.82rem;
       list-style: none;
+      font-family: 'Outfit', sans-serif;
     }
+    
+    .tech-box strong { font-family: 'Cairo', sans-serif; }
 
     .edu-item {
       display: flex;
@@ -319,6 +322,8 @@
       color: var(--secondary);
       min-width: 85px;
       font-size: 0.88rem;
+      font-family: 'Outfit', sans-serif;
+      text-align: right;
     }
 
     .edu-details h3 {
@@ -367,7 +372,7 @@
   <div class="sidebar">
     <div class="glass-panel profile-section">
       <div class="profile-image-container">
-        <img src="salem_kammoun.jpg" alt="سالم كمون" class="profile-image"
+        <img src="me.png" alt="Salem Kamoun" class="profile-image"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
         <div class="profile-image" style="display: none;">SK</div>
       </div>
@@ -381,7 +386,7 @@
         </div>
         <div class="contact-item">
           <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
-          <span>+216 28 60 67 48</span>
+          <span style="direction: ltr;">+216 28 60 67 48</span>
         </div>
         <div class="contact-item">
           <div class="contact-icon"><i class="fas fa-envelope"></i></div>
@@ -405,7 +410,7 @@
       </div>
 
       <div class="skill-category">
-        <div class="skill-category-title">واجهات المستخدم والموبايل</div>
+        <div class="skill-category-title">تطوير الواجهات وتطبيقات الجوال</div>
         <div class="skills-container">
           <span class="skill-tag">Angular</span>
           <span class="skill-tag">Ionic</span>
@@ -417,7 +422,7 @@
       </div>
 
       <div class="skill-category">
-        <div class="skill-category-title">الباك إند والسحابة</div>
+        <div class="skill-category-title">الخوادم والسحابة</div>
         <div class="skills-container">
           <span class="skill-tag">Node.js</span>
           <span class="skill-tag">Firebase</span>
@@ -430,7 +435,7 @@
       </div>
 
       <div class="skill-category">
-        <div class="skill-category-title">واجهات البرمجة والمدفوعات</div>
+        <div class="skill-category-title">واجهات برمجة التطبيقات والدفع</div>
         <div class="skills-container">
           <span class="skill-tag">REST / SOAP</span>
           <span class="skill-tag">Stripe</span>
@@ -460,11 +465,11 @@
       </div>
       <div class="list-item">
         <i class="fas fa-check-circle"></i>
-        <div><strong>الفرنسية</strong> — بطلاقة (قراءة، كتابة، تحدث)</div>
+        <div><strong>الفرنسية</strong> — بطلاقة (قراءة، كتابة، وتحدثاً)</div>
       </div>
       <div class="list-item">
         <i class="fas fa-check-circle"></i>
-        <div><strong>الإنجليزية</strong> — مستوى مهني (قراءة، كتابة)</div>
+        <div><strong>الإنجليزية</strong> — مستوى احترافي (قراءة وكتابة)</div>
       </div>
       <div class="list-item" style="margin-top: 0.9rem;">
         <i class="fas fa-brain"></i>
@@ -489,10 +494,10 @@
         </div>
       </h3>
       <p class="text-lead">
-        مطور Fullstack بخبرة تزيد عن <strong>15 عاماً</strong> في تصميم وتطوير تطبيقات الويب والموبايل.
-        متخصص في بيئة JavaScript (Angular, Node.js, Ionic) ودمج <strong>وكلاء الذكاء الاصطناعي</strong> (n8n, OpenAI, Gemini).
-        خبير في الأتمتة المتقدمة للويب باستخدام <strong>Puppeteer</strong> وتطوير <strong>روبوتات Telegram</strong> مع أنظمة الدفع بالعملات الرقمية (Binance Pay).
-        أقوم بتصميم حلول قوية ومختبرة وموجهة للمنتج، من الفكرة إلى الإطلاق.
+        مطور Fullstack بخبرة <strong>تتجاوز 15 عاماً</strong> في تصميم تطبيقات الويب والموبايل.
+        متخصص في نظام JavaScript البيئي (Angular, Node.js, Ionic) ودمج <strong>وكلاء الذكاء الاصطناعي</strong> (n8n, OpenAI, Gemini).
+        خبير في الأتمتة المتقدمة للويب باستخدام <strong>Puppeteer</strong> وبناء <strong>بوتات Telegram</strong> مع أنظمة الدفع الرقمي (Binance Pay).
+        أقوم بتصميم حلول قوية ومختبرة وموجهة للمنتج، من الفكرة إلى النشر النهائي.
       </p>
     </div>
 
@@ -504,29 +509,29 @@
         <!-- 2021 - Présent -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">2021 — الحاضر</div>
-          <h4 class="timeline-title">مطور Fullstack JS وذكاء اصطناعي — مستقل</h4>
+          <div class="timeline-date">2021 — الآن</div>
+          <h4 class="timeline-title">مطور Fullstack JS وذكاء اصطناعي — عمل حر</h4>
           <div class="timeline-subtitle">مشاريع مخصصة · قرقنة، تونس</div>
           <div class="timeline-content">
             <ul>
-              <li>تصميم وتطوير تطبيقات الويب/الموبايل، روبوتات Telegram، وحلول الأتمتة.</li>
-              <li>دمج حلول الدفع <strong>Binance Pay & crypto</strong> (على الويب وTelegram).</li>
-              <li>أتمتة ويب متقدمة (Scraping وبرمجة روبوتات تحاكي السلوك البشري) باستخدام <strong>Puppeteer</strong>.</li>
-              <li><strong>مشاريع رئيسية:</strong>
+              <li>تصميم وتطوير تطبيقات ويب/موبايل، بوتات Telegram وحلول الأتمتة.</li>
+              <li>دمج حلول الدفع <strong>Binance Pay والعملات الرقمية</strong> (Telegram + الويب).</li>
+              <li>أتمتة ويب متقدمة (Scraping وبوتات تحاكي السلوك البشري) باستخدام <strong>Puppeteer</strong>.</li>
+              <li><strong>أهم المشاريع:</strong>
                 <ul style="margin-top:6px; margin-bottom:6px; list-style-type:circle; padding-right:1.3rem; font-size:0.88rem;">
-                  <li><strong>MonSuiviBipolaire</strong> — تطبيق ذكي لتتبع الصحة النفسية</li>
-                  <li><strong>Gift Whisperer</strong> — مساعد ذكاء اصطناعي لاقتراح الهدايا</li>
-                  <li><strong>Gestion Restaurant</strong> — نظام نقاط بيع (POS) متكامل للمطاعم</li>
-                  <li><strong>FrigoSage</strong> — إدارة ذكية لمخزون الثلاجات المتصلة</li>
-                  <li><strong>Master Delivery</strong> — منصة لوجستية وتتبع التوصيل</li>
-                  <li><strong>Snay3ia / MOUHAMI / Skillmate</strong> — تطبيقات ربط (حرفيين، خدمات قانونية، مهارات)</li>
-                  <li>العديد من متاجر التجارة الإلكترونية ومنصات B2B المخصصة</li>
+                  <li><strong>MonSuiviBipolaire</strong> — تطبيق تتبع صحي مدعوم بالذكاء الاصطناعي</li>
+                  <li><strong>Gift Whisperer</strong> — مساعد ذكي لاقتراح أفكار الهدايا</li>
+                  <li><strong>Gestion Restaurant</strong> — نظام شامل لإدارة المطاعم ونقاط البيع (الطلبات، المخزون، الطاولات)</li>
+                  <li><strong>FrigoSage</strong> — إدارة ذكية للمخزون للثلاجات المتصلة</li>
+                  <li><strong>Master Delivery</strong> — منصة للوجستيات وتتبع التوصيل</li>
+                  <li><strong>Snay3ia / MOUHAMI / Skillmate</strong> — تطبيقات التوفيق بين مقدمي الخدمات (حرفيين، محامين، مهارات) والعملاء</li>
+                  <li>العديد من المتاجر الإلكترونية المخصصة ومنصات B2B</li>
                 </ul>
               </li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              Angular · Node.js · Ionic · Firebase · Supabase · Appwrite · Gemini · n8n · OpenAI · Tailwind · Puppeteer · Stripe · TypeScript
+              <span style="direction: ltr; display: inline-block;">Angular · Node.js · Ionic · Firebase · Supabase · Appwrite · Gemini · n8n · OpenAI · Tailwind · Puppeteer · Stripe · TypeScript</span>
             </div>
           </div>
         </div>
@@ -534,22 +539,22 @@
         <!-- TheQuickWeb -->
         <div class="timeline-item">
           <div class="timeline-dot"></div>
-          <div class="timeline-date">2010 — الحاضر</div>
-          <h4 class="timeline-title">مالك / مطور Fullstack</h4>
+          <div class="timeline-date">2010 — الآن</div>
+          <h4 class="timeline-title">مدير / مطور Fullstack</h4>
           <div class="timeline-subtitle">TheQuickWeb</div>
           <div class="timeline-content">
             <ul>
-              <li>إنشاء منصة تواصل مهني (ربط بين LinkedIn والمستقلين).</li>
-              <li>شريك تقني طويل الأمد (Éditions Larivière وغيرها) — دعم فني عن بعد لأكثر من 10 سنوات.</li>
+              <li>إنشاء منصة تواصل احترافية (ربط المستقلين بشبكة LinkedIn).</li>
+              <li>شريك تقني طويل الأمد (Éditions Larivière, إلخ) — دعم فني عن بُعد لمدة 10 سنوات.</li>
               <li>العميل الرئيسي: <strong>TEDEMIS</strong> (استحوذت عليها <strong>Criteo</strong> في 2014 مقابل 21 مليون يورو).</li>
-              <li><strong>10 مهام ميدانية في باريس (بين أسبوعين و3 أشهر).</strong></li>
-              <li>أكثر من <strong>100 لعبة مسابقات</strong> (Carrefour, Vogue, Disneyland Paris…) ولّدت 80,000 إلى 500,000 عميل محتمل للحملة.</li>
-              <li>إدارة وتحسين قاعدة بيانات تضم <strong>أكثر من 8 ملايين ملف شخصي</strong>.</li>
-              <li>تطوير خدمات الويب REST/SOAP، النشرات البريدية، والإدارة الفنية للحملات.</li>
+              <li><strong>10 مهام عمل ميدانية في باريس (بين أسبوعين إلى 3 أشهر).</strong></li>
+              <li>أكثر من <strong>100 لعبة مسابقة</strong> (Carrefour, Vogue, Disneyland Paris...) أنتجت من 80,000 إلى 500,000 عميل محتمل لكل حملة.</li>
+              <li>إدارة وتحسين قاعدة بيانات تضم <strong>+8 ملايين حساب</strong>.</li>
+              <li>خدمات ويب REST/SOAP، نشرات بريدية، والإدارة الفنية للحملات.</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              Fullstack JS · WordPress · PHP · PrestaShop · WooCommerce · Shopify · SQL · REST/SOAP API · Agile/Scrum
+              <span style="direction: ltr; display: inline-block;">Fullstack JS · WordPress · PHP · PrestaShop · WooCommerce · Shopify · SQL · REST/SOAP API · Agile/Scrum</span>
             </div>
           </div>
         </div>
@@ -562,13 +567,13 @@
           <div class="timeline-subtitle">Refer · تونس</div>
           <div class="timeline-content">
             <ul>
-              <li>تطوير تطبيق الموبايل iOS/Android <strong>Refer.social</strong> لتوسيع الشبكات المهنية.</li>
-              <li>استغلال متقدم لواجهة برمجة تطبيقات LinkedIn Voyager (غير الرسمية).</li>
-              <li>واجهة أمامية كاملة (Android & iOS) مع حل مخصص لتجاوز حمايات LinkedIn API.</li>
+              <li>تطوير تطبيق الهاتف iOS/Android <strong>Refer.social</strong> لتوسيع الشبكات المهنية.</li>
+              <li>استخدام مكثف لواجهة برمجة تطبيقات LinkedIn Voyager غير الرسمية.</li>
+              <li>تطوير واجهة مستخدم كاملة (Android و iOS) مع حل مخصص لتجاوز حماية LinkedIn.</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              TypeScript · Ionic · Angular · Firebase · JavaScript
+              <span style="direction: ltr; display: inline-block;">TypeScript · Ionic · Angular · Firebase · JavaScript</span>
             </div>
           </div>
         </div>
@@ -577,18 +582,18 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-date">يونيو 2019 — يونيو 2020</div>
-          <h4 class="timeline-title">مدير مشاريع تقنية ويب/موبايل</h4>
+          <h4 class="timeline-title">مدير مشروع تقني ويب/موبايل</h4>
           <div class="timeline-subtitle">DSO Services</div>
           <div class="timeline-content">
             <ul>
-              <li><strong>مشروع Achille</strong>: تطبيق تجارة إلكترونية لشبكة متاجر أدوات.</li>
-              <li>تجميع المتطلبات، اجتماعات التأطير والمتابعة، صيانة وتطوير تطبيقات Android و iOS.</li>
-              <li>تطوير واجهة مستخدم (IHM) متصلة بـ AWS Cognito + API Gateway.</li>
-              <li>صيانة وتطوير وظائف الباك إند (AWS Lambda).</li>
+              <li><strong>مشروع Achille</strong>: تطبيق تجارة إلكترونية لشبكة متاجر معدات.</li>
+              <li>تجميع المتطلبات، اجتماعات التخطيط، المتابعة، الصيانة وتطوير تطبيقات Android و iOS.</li>
+              <li>تطوير واجهة مستخدم مرتبطة بـ AWS Cognito + API Gateway.</li>
+              <li>صيانة وتطوير دوال الواجهة الخلفية (AWS Lambda).</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              Ionic · Angular · Node.js (AWS Lambda) · AWS Cognito · API Gateway · DynamoDB / RDS
+              <span style="direction: ltr; display: inline-block;">Ionic · Angular · Node.js (AWS Lambda) · AWS Cognito · API Gateway · DynamoDB / RDS</span>
             </div>
           </div>
         </div>
@@ -597,17 +602,17 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-date">ديسمبر 2017 — مايو 2019</div>
-          <h4 class="timeline-title">مطور ويب/موبايل أول وقائد فريق تقني</h4>
+          <h4 class="timeline-title">مطور أول موبايل/ويب وقائد تقني</h4>
           <div class="timeline-subtitle">eNano-Tech</div>
           <div class="timeline-content">
             <ul>
-              <li>قائد تقني لفريق مكون من 3 مطورين مبتدئين (حضورياً وعن بعد).</li>
-              <li>نظام توليد مواقع على Azure Cloud مع DevOps متقدم (CI/CD، إدارة فروع GitHub).</li>
-              <li><strong>Buzcard</strong>: تطبيق iOS/Android (ملفات شخصية، جهات اتصال، QR Code، مزامنة فورية، وضع عدم الاتصال).</li>
+              <li>قيادة تقنية لفريق من 3 مطورين مبتدئين (حضورياً وعن بُعد).</li>
+              <li>نظام إنشاء مواقع على Azure Cloud مع أدوات DevOps المتقدمة (CI/CD، تفرع GitHub).</li>
+              <li><strong>Buzcard</strong>: تطبيق iOS/Android (ملفات شخصية، جهات اتصال، رمز استجابة سريعة، مزامنة فورية، وضع عدم الاتصال).</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              Angular · React · Ionic · Node.js · Strapi · Symfony · Azure · Firebase · Cordova · Git
+              <span style="direction: ltr; display: inline-block;">Angular · React · Ionic · Node.js · Strapi · Symfony · Azure · Firebase · Cordova · Git</span>
             </div>
           </div>
         </div>
@@ -620,20 +625,20 @@
           <div class="timeline-subtitle">Tunisian IT</div>
           <div class="timeline-content">
             <ul>
-              <li>متعاقد بدوام كامل، إدارة اثنين من مطوري الويب.</li>
-              <li>تطوير تطبيقات موبايل هجينة (Hybrid).</li>
-              <li><strong>مشروع Buzcard (بطاقة العمل 2.0):</strong> تطوير كامل لتطبيق الموبايل المرافق للبطاقة الفعلية الذكية.
+              <li>مطور متعاقد بدوام كامل، وإدارة مطورَي ويب.</li>
+              <li>تطوير تطبيقات الموبايل الهجينة.</li>
+              <li><strong>مشروع Buzcard (بطاقة العمل 2.0):</strong> تطوير كامل لتطبيق الموبايل المصاحب للبطاقة الذكية المادية.
                 <ul style="margin-top:6px; margin-bottom:6px; list-style-type:circle; padding-right:1.3rem; font-size:0.88rem;">
                   <li>دمج تقنية التعرف الضوئي على الحروف (OCR) للمسح الذكي لبطاقات العمل الورقية.</li>
-                  <li>نظام مسح QR Code فريد يحيل إلى ملف شخصي على الويب يتم تحديثه في الوقت الفعلي.</li>
-                  <li>إدارة قوية لوضع عدم الاتصال مع تخزين محلي (SQLite) ومزامنة مؤجلة.</li>
-                  <li>برمجة وحدات أصلية (Native) معقدة مثل نقل الملفات، الوصول للكاميرا، وتحديد الموقع الجغرافي.</li>
+                  <li>نظام فريد لمسح رمز الاستجابة السريعة (QR Code) مرتبط بملف شخصي على الويب يمكن تحديثه في الوقت الفعلي.</li>
+                  <li>إدارة قوية لوضع عدم الاتصال مع قاعدة بيانات محلية (SQLite) ومزامنة مؤجلة.</li>
+                  <li>تنفيذ وحدات برمجية أصلية معقدة (نقل الملفات، الوصول للكاميرا، تحديد الموقع الجغرافي).</li>
                 </ul>
               </li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              Symfony · WordPress · Bootstrap · AWS · Ionic · jQuery Mobile
+              <span style="direction: ltr; display: inline-block;">Symfony · WordPress · Bootstrap · AWS · Ionic · jQuery Mobile</span>
             </div>
           </div>
         </div>
@@ -642,17 +647,17 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-date">فبراير 2011 — سبتمبر 2014</div>
-          <h4 class="timeline-title">مطور ويب (متعاقد بدوام كامل)</h4>
-          <div class="timeline-subtitle">Tedemis (استحوذت عليها Criteo) · باريس (عمل عن بعد + مهام ميدانية)</div>
+          <h4 class="timeline-title">مطور ويب (عمل حر بدوام كامل)</h4>
+          <div class="timeline-subtitle">Tedemis (استحوذت عليها Criteo) · باريس (عمل عن بُعد + مهام ميدانية)</div>
           <div class="timeline-content">
             <ul>
-              <li>تطوير العشرات من ألعاب المسابقات (Carrefour, Vogue, Disneyland Paris…).</li>
-              <li>تطبيقات موبايل تعرض مقالات مخصصة وإعلانات للعملاء (Motoverte, Motorevue…).</li>
-              <li>المشاركة في تدريبات استمرارية العمل وصيانة الإجراءات.</li>
+              <li>تطوير العشرات من ألعاب المسابقات (Carrefour, Vogue, Disneyland Paris...).</li>
+              <li>تطبيقات موبايل تعرض مقالات مخصصة وإعلانات العملاء (Motoverte, Motorevue...).</li>
+              <li>المشاركة في اختبارات خطة استمرارية العمل وصيانة الإجراءات.</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              PHP/MVC · Smarty · Ionic · WordPress · JSON API
+              <span style="direction: ltr; display: inline-block;">PHP/MVC · Smarty · Ionic · WordPress · JSON API</span>
             </div>
           </div>
         </div>
@@ -665,14 +670,14 @@
           <div class="timeline-subtitle">Proxym-IT</div>
           <div class="timeline-content">
             <ul>
-              <li>تطوير ودمج واجهات رسومية للعديد من المواقع، النشرات البريدية، وخدمات الويب.</li>
-              <li>إدارة قاعدة بيانات تضم أكثر من 8 ملايين ملف شخصي.</li>
-              <li>منهجية Agile (تقدير قصص المستخدم/القصص التقنية، الاختبار، والتحقق).</li>
-              <li>نشر أدوات إحصائية، منصة توجيه رسائل البريد الإلكتروني، وحلول إعادة الاستهداف (Retargeting).</li>
+              <li>تطوير ودمج واجهات المستخدم للعديد من المواقع الإلكترونية، النشرات البريدية، وخدمات الويب.</li>
+              <li>إدارة قاعدة بيانات تضم +8 ملايين حساب.</li>
+              <li>تطبيق منهجية Agile (تقدير القصص التقنية والخاصة بالمستخدمين، الاختبارات، والمصادقة).</li>
+              <li>نشر أدوات الإحصائيات، منصات توجيه البريد الإلكتروني، وحلول الاستهداف وإعادة الاستهداف.</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              CakePHP · Flash · XHTML/CSS · jQuery · ExtJS · Memcached · REST/SOAP · MySQL
+              <span style="direction: ltr; display: inline-block;">CakePHP · Flash · XHTML/CSS · jQuery · ExtJS · Memcached · REST/SOAP · MySQL</span>
             </div>
           </div>
         </div>
@@ -685,13 +690,13 @@
           <div class="timeline-subtitle">MINISIS INC · RDI-Expert · Elite-Info</div>
           <div class="timeline-content">
             <ul>
-              <li><strong>MINISIS INC</strong>: تطوير الواجهة الأمامية وسلة تسوق قابلة للتخصيص عبر JS (DOM).</li>
-              <li><strong>RDI-Expert</strong>: إنشاء موقع إلكتروني قابل للتعديل بدون نظام إدارة محتوى (CMS).</li>
-              <li><strong>Elite-Info</strong>: تطوير برمجيات الإدارة، مواقع ثابتة، والصيانة المعلوماتية.</li>
+              <li><strong>MINISIS INC</strong>: تطوير الواجهة الأمامية وسلة تسوق JS قابلة للتخصيص.</li>
+              <li><strong>RDI-Expert</strong>: إنشاء مواقع إلكترونية قابلة للتعديل بدون نظام إدارة محتوى (CMS).</li>
+              <li><strong>Elite-Info</strong>: تطوير برمجيات الإدارة، مواقع الويب الثابتة، والصيانة التقنية.</li>
             </ul>
             <div class="tech-box">
               <strong><i class="fas fa-code" style="color:var(--primary); margin-left:5px;"></i> التقنيات:</strong>
-              PHP الكائني التوجه · MySQL · Ajax · Flash · VB6 · ASP · SQL Server
+              <span style="direction: ltr; display: inline-block;">Object-oriented PHP · MySQL · Ajax · Flash · VB6 · ASP · SQL Server</span>
             </div>
           </div>
         </div>
@@ -700,12 +705,12 @@
     </div>
 
     <div class="glass-panel">
-      <h3 class="section-title"><i class="fas fa-graduation-cap"></i> التعليم</h3>
+      <h3 class="section-title"><i class="fas fa-graduation-cap"></i> التكوين الأكاديمي</h3>
 
       <div class="edu-item">
         <div class="edu-year">2004 — 2008</div>
         <div class="edu-details">
-          <h3>دبلوم جامعي في المعلوماتية الصناعية</h3>
+          <h3>الشهادة الجامعية للتكنولوجيا (DUT) في الإعلامية الصناعية</h3>
           <p>المعهد العالي للعلوم التطبيقية والتكنولوجيا بسوسة (ISSATS)</p>
         </div>
       </div>
@@ -713,7 +718,7 @@
       <div class="edu-item">
         <div class="edu-year">2000 — 2004</div>
         <div class="edu-details">
-          <h3>البكالوريا — شعبة التقنية (بملاحظة حسن)</h3>
+          <h3>شهادة البكالوريا — قسم تقنية (بملاحظة قريب من الحسن)</h3>
           <p>المعهد الثانوي بطبلبة</p>
         </div>
       </div>
