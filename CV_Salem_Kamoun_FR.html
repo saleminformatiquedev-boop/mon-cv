@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Salem Kamoun - Vibe Coding</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #0ea5e9;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.5);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      animation: float 12s infinite ease-in-out alternate;
+    }
+    .shape-1 {
+      width: 420px; height: 420px;
+      background: rgba(79, 70, 229, 0.13);
+      top: -120px; left: -120px;
+    }
+    .shape-2 {
+      width: 480px; height: 480px;
+      background: rgba(14, 165, 233, 0.13);
+      bottom: -140px; right: -140px;
+      animation-delay: -6s;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(40px, 40px) rotate(8deg); }
+    }
+
+    .cv-container {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.75rem;
+      z-index: 1;
+      position: relative;
+    }
+
+    .glass-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+      padding: 2rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .profile-section { text-align: center; }
+
+    .profile-image-container {
+      width: 140px; height: 140px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.28);
+    }
+
+    .profile-image {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .job-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      text-align: left;
+      margin-top: 1.25rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding-top: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+    .contact-item:hover { color: var(--primary); transform: translateX(4px); }
+
+    .contact-icon {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title i { color: var(--primary); }
+
+    .skills-container { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+    .skill-tag {
+      background: var(--light);
+      border: 1px solid rgba(0,0,0,0.05);
+      padding: 0.35rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+    }
+    .skill-tag:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    }
+
+    .skill-category { margin-bottom: 1rem; }
+    .skill-category:last-child { margin-bottom: 0; }
+    .skill-category-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+
+    .list-item {
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+    }
+    .list-item:last-child { margin-bottom: 0; }
+    .list-item i { color: var(--secondary); margin-top: 3px; }
+
+    .main-content { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .text-lead {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+    .text-lead strong { color: var(--primary); }
+
+    .timeline { position: relative; padding-left: 1.75rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px dashed rgba(0,0,0,0.08);
+    }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.15rem;
+      top: 0.35rem;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+      transition: all 0.25s;
+    }
+    .timeline-item:hover .timeline-dot {
+      background: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.1);
+      padding: 0.18rem 0.7rem;
+      border-radius: 16px;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-content { font-size: 0.92rem; color: var(--text-main); }
+    .timeline-content ul { padding-left: 1.15rem; margin-top: 0.4rem; }
+    .timeline-content li { margin-bottom: 0.35rem; }
+
+    .tech-box {
+      margin-top: 0.9rem;
+      padding: 0.7rem 1rem;
+      background: rgba(79, 70, 229, 0.05);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      list-style: none;
+    }
+
+    .edu-item {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1.1rem;
+      padding: 1.15rem 1.25rem;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.03);
+      transition: all 0.25s;
+    }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+      background: white;
+    }
+
+    .edu-year {
+      font-weight: 700;
+      color: var(--secondary);
+      min-width: 85px;
+      font-size: 0.88rem;
+    }
+
+    .edu-details h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 0.2rem;
+    }
+    .edu-details p { font-size: 0.88rem; color: var(--text-muted); }
+
+    @media screen and (max-width: 900px) {
+      .cv-container { grid-template-columns: 1fr; }
+      .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+      .profile-section { grid-column: 1 / -1; }
+    }
+
+    @media screen and (max-width: 600px) {
+      body { padding: 1rem; }
+      .sidebar { grid-template-columns: 1fr; }
+      .edu-item { flex-direction: column; gap: 0.4rem; }
+      .glass-panel { padding: 1.5rem; }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { padding: 0; }
+      @page { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+
+<div class="cv-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="glass-panel profile-section">
+      <div class="profile-image-container">
+        <img src="me.png" alt="Salem Kamoun" class="profile-image"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="profile-image" style="display: none;">SK</div>
+      </div>
+      <h1>Salem Kamoun</h1>
+      <div class="job-title">Développeur Fullstack<br>Web & Mobile · IA & Automatisation · Vibe Coding</div>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <span>3015 Mellita Kerkennah, Sfax, Tunisie</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <span>+216 28 60 67 48</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <span>Kammoun.Salem@gmail.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-panel">
+      <h3 class="section-title"><i class="fas fa-code"></i> Compétences</h3>
+
+      <div class="skill-category">
+        <div class="skill-category-title">IA & Automatisation</div>
+        <div class="skills-container">
+          <span class="skill-tag">n8n</span>
+          <span class="skill-tag">OpenAI / Gemini</span>
+          <span class="skill-tag">Puppeteer</span>
+          <span class="skill-tag">Bots Telegram</span>
+          <span class="skill-tag">Agents IA</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title">Frontend & Mobile</div>
+        <div class="skills-container">
+          <span class="skill-tag">Angular</span>
+          <span class="skill-tag">Ionic</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML5 / CSS3</span>
+          <span class="skill-tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title">Backend & Cloud</div>
+        <div class="skills-container">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Supabase</span>
+          <span class="skill-tag">Appwrite</span>
+          <span class="skill-tag">AWS (Lambda, Cognito)</span>
+          <span class="skill-tag">SQL & NoSQL</span>
+          <span class="skill-tag">PHP / Symfony</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title">API & Paiements</div>
+        <div class="skills-container">
+          <span class="skill-tag">REST / SOAP</span>
+          <span class="skill-tag">Stripe</span>
+          <span class="skill-tag">Binance Pay</span>
+          <span class="skill-tag">Crypto</span>
+          <span class="skill-tag">Google Maps</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title">Méthodes & Outils</div>
+        <div class="skills-container">
+          <span class="skill-tag">Agile / Scrum</span>
+          <span class="skill-tag">Git / CI-CD</span>
+          <span class="skill-tag">Tests Unitaires & E2E</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Strapi / WordPress</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-panel">
+      <h3 class="section-title"><i class="fas fa-language"></i> Langues & Intérêts</h3>
+      <div class="list-item">
+        <i class="fas fa-check-circle"></i>
+        <div><strong>Arabe</strong> — Maternelle</div>
+      </div>
+      <div class="list-item">
+        <i class="fas fa-check-circle"></i>
+        <div><strong>Français</strong> — Courant (lu, écrit, parlé)</div>
+      </div>
+      <div class="list-item">
+        <i class="fas fa-check-circle"></i>
+        <div><strong>Anglais</strong> — Professionnel (lu, écrit)</div>
+      </div>
+      <div class="list-item" style="margin-top: 0.9rem;">
+        <i class="fas fa-brain"></i>
+        <div><strong>Passions</strong> — Veille IA & Innovation Tech</div>
+      </div>
+      <div class="list-item">
+        <i class="fas fa-walking"></i>
+        <div><strong>Sport</strong> — Marche, Apnée</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <div class="glass-panel">
+      <h3 class="section-title">
+        <i class="fas fa-user-tie" style="align-self: flex-start; margin-top: 4px;"></i>
+        <div>
+          Développeur Fullstack<br>
+          <span style="font-size: 0.85em; color: var(--text-muted); font-weight: 600;">Web & Mobile · IA & Automatisation · Vibe Coding</span>
+        </div>
+      </h3>
+      <p class="text-lead">
+        Développeur Fullstack avec <strong>plus de 15 ans d'expérience</strong> dans la conception d'applications web et mobiles.
+        Spécialisé dans l'écosystème JavaScript (Angular, Node.js, Ionic) et l'intégration d'<strong>agents IA</strong> (n8n, OpenAI, Gemini).
+        Expert en automatisation web avancée avec <strong>Puppeteer</strong> et en création de <strong>bots Telegram</strong> avec paiements crypto (Binance Pay).
+        Je conçois des solutions robustes, bien testées et orientées produit, de l'idéation à la mise en production.
+      </p>
+    </div>
+
+    <div class="glass-panel">
+      <h3 class="section-title"><i class="fas fa-briefcase"></i> Expériences Professionnelles</h3>
+
+      <div class="timeline">
+
+        <!-- 2021 - Présent -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2021 — Présent</div>
+          <h4 class="timeline-title">Développeur Fullstack JS & IA — Indépendant</h4>
+          <div class="timeline-subtitle">Projets sur mesure · Kerkennah, Tunisie</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Conception et développement d'applications web/mobiles, de bots Telegram et de solutions d'automatisation.</li>
+              <li>Intégration de solutions de paiement <strong>Binance Pay & crypto</strong> (Telegram + Web).</li>
+              <li>Automatisation web avancée (scraping & bots type humain) avec <strong>Puppeteer</strong>.</li>
+              <li><strong>Projets Clés :</strong>
+                <ul style="margin-top:6px; margin-bottom:6px; list-style-type:circle; padding-left:1.3rem; font-size:0.88rem;">
+                  <li><strong>MonSuiviBipolaire</strong> — Application de suivi de santé via IA</li>
+                  <li><strong>Gift Whisperer</strong> — Assistant de génération d'idées cadeaux</li>
+                  <li><strong>Gestion Restaurant</strong> — Système de caisse complet (commandes, stock, tables)</li>
+                  <li><strong>FrigoSage</strong> — Gestion intelligente des stocks pour frigos connectés</li>
+                  <li><strong>Master Delivery</strong> — Plateforme de logistique et suivi de livraison</li>
+                  <li><strong>Snay3ia / MOUHAMI / Skillmate</strong> — Applications de mise en relation (artisans, avocats, compétences)</li>
+                  <li>Plusieurs boutiques e-commerce et plateformes B2B sur mesure</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              Angular · Node.js · Ionic · Firebase · Supabase · Appwrite · Gemini · n8n · OpenAI · Tailwind · Puppeteer · Stripe · TypeScript
+            </div>
+          </div>
+        </div>
+
+        <!-- TheQuickWeb -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2010 — Présent</div>
+          <h4 class="timeline-title">Gérant / Développeur Fullstack</h4>
+          <div class="timeline-subtitle">TheQuickWeb</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Création d'une plateforme de mise en relation professionnelle (connexion LinkedIn-freelance).</li>
+              <li>Partenaire technique long terme (Éditions Larivière, etc.) — assistance technique à distance pendant 10 ans.</li>
+              <li>Client principal : <strong>TEDEMIS</strong> (racheté par <strong>Criteo</strong> en 2014 pour 21 M€).</li>
+              <li><strong>10 missions sur site à Paris (2 semaines à 3 mois).</strong></li>
+              <li>Plus de <strong>100 jeux concours</strong> (Carrefour, Vogue, Disneyland Paris…) générant 80 000 à 500 000 leads par campagne.</li>
+              <li>Administration et optimisation d'une base de données de <strong>+8 millions de profils</strong>.</li>
+              <li>Web services REST/SOAP, newsletters, et gestion technique des campagnes.</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              Fullstack JS · WordPress · PHP · PrestaShop · WooCommerce · Shopify · SQL · API REST/SOAP · Agile/Scrum
+            </div>
+          </div>
+        </div>
+
+        <!-- Refer -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Juin 2020 — Déc 2021</div>
+          <h4 class="timeline-title">Développeur Fullstack JS</h4>
+          <div class="timeline-subtitle">Refer · Tunisie</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Développement de l'application mobile iOS/Android <strong>Refer.social</strong> pour l'élargissement du réseau professionnel.</li>
+              <li>Exploitation intensive de l'API non officielle LinkedIn Voyager.</li>
+              <li>Front-end complet (Android & iOS) avec une solution sur mesure pour contourner les protections LinkedIn.</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              TypeScript · Ionic · Angular · Firebase · JavaScript
+            </div>
+          </div>
+        </div>
+
+        <!-- DSO Services -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Juin 2019 — Juin 2020</div>
+          <h4 class="timeline-title">Chef de Projet Technique Web/Mobile</h4>
+          <div class="timeline-subtitle">DSO Services</div>
+          <div class="timeline-content">
+            <ul>
+              <li><strong>Projet Achille</strong> : Application e-commerce pour un réseau de quincaillerie.</li>
+              <li>Recueil des besoins, réunions de cadrage, suivi, maintenance et évolution des applications Android & iOS.</li>
+              <li>Développement d'une UI connectée à AWS Cognito + API Gateway.</li>
+              <li>Maintenance et développement de fonctions backend (AWS Lambda).</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              Ionic · Angular · Node.js (AWS Lambda) · AWS Cognito · API Gateway · DynamoDB / RDS
+            </div>
+          </div>
+        </div>
+
+        <!-- eNano-Tech -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Déc 2017 — Mai 2019</div>
+          <h4 class="timeline-title">Développeur Senior Mobile/Web & Tech Lead</h4>
+          <div class="timeline-subtitle">eNano-Tech</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Lead technique pour une équipe de 3 développeurs juniors (sur site + télétravail).</li>
+              <li>Générateur de site sur Azure Cloud avec DevOps avancé (CI/CD, branching GitHub).</li>
+              <li><strong>Buzcard</strong> : App iOS/Android (profils, contacts, QR Code, synchro temps réel, mode hors ligne).</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              Angular · React · Ionic · Node.js · Strapi · Symfony · Azure · Firebase · Cordova · Git
+            </div>
+          </div>
+        </div>
+
+        <!-- Tunisian IT -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Sep 2014 — Fév 2016</div>
+          <h4 class="timeline-title">Gérant / Développeur Web</h4>
+          <div class="timeline-subtitle">Tunisian IT</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Sous-traitant à temps plein, gestion de 2 développeurs web.</li>
+              <li>Développement d'applications mobiles hybrides.</li>
+              <li><strong>Projet Buzcard (Carte de visite 2.0) :</strong> Développement complet de l'application mobile accompagnant la carte physique connectée.
+                <ul style="margin-top:6px; margin-bottom:6px; list-style-type:circle; padding-left:1.3rem; font-size:0.88rem;">
+                  <li>Intégration d'une technologie OCR pour le scan intelligent des cartes de visite papier.</li>
+                  <li>Système de scan QR Code unique lié à un profil web modifiable en temps réel.</li>
+                  <li>Gestion robuste du mode hors ligne avec base locale (SQLite) et synchronisation différée.</li>
+                  <li>Intégration de modules natifs complexes (Transfert de fichiers, Appareil photo, Géolocalisation).</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              Symfony · WordPress · Bootstrap · AWS · Ionic · jQuery Mobile
+            </div>
+          </div>
+        </div>
+
+        <!-- Tedemis -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Fév 2011 — Sep 2014</div>
+          <h4 class="timeline-title">Développeur Web (Indépendant à temps plein)</h4>
+          <div class="timeline-subtitle">Tedemis (racheté par Criteo) · Paris (Télétravail + Missions)</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Développement de dizaines de jeux concours (Carrefour, Vogue, Disneyland Paris…).</li>
+              <li>Applications mobiles affichant des articles personnalisés et des publicités (Motoverte, Motorevue…).</li>
+              <li>Participation aux exercices de plan de continuité d'activité (PCA) et maintien des procédures.</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              PHP/MVC · Smarty · Ionic · WordPress · API JSON
+            </div>
+          </div>
+        </div>
+
+        <!-- Proxym-IT -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Sep 2009 — Nov 2010</div>
+          <h4 class="timeline-title">Développeur Web & Tech Lead</h4>
+          <div class="timeline-subtitle">Proxym-IT</div>
+          <div class="timeline-content">
+            <ul>
+              <li>Développement et intégration UI de divers sites web, newsletters et web services.</li>
+              <li>Administration d'une BDD contenant +8 millions de profils.</li>
+              <li>Méthodologie Agile (estimation des User/Technical Stories, tests, validation).</li>
+              <li>Outils de statistiques, plateforme de routage d'e-mails et solutions de Retargeting.</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              CakePHP · Flash · XHTML/CSS · jQuery · ExtJS · Memcached · REST/SOAP · MySQL
+            </div>
+          </div>
+        </div>
+
+        <!-- Premières expériences -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2004 — 2009</div>
+          <h4 class="timeline-title">Développeur Web & Logiciel</h4>
+          <div class="timeline-subtitle">MINISIS INC · RDI-Expert · Elite-Info</div>
+          <div class="timeline-content">
+            <ul>
+              <li><strong>MINISIS INC</strong> : Développement front-end et panier d'achat JS personnalisable (DOM).</li>
+              <li><strong>RDI-Expert</strong> : Création de sites web éditables sans CMS.</li>
+              <li><strong>Elite-Info</strong> : Développement de logiciels de gestion, sites statiques et maintenance IT.</li>
+            </ul>
+            <div class="tech-box">
+              <strong><i class="fas fa-code" style="color:var(--primary); margin-right:5px;"></i> Stack:</strong>
+              PHP Orienté Objet · MySQL · Ajax · Flash · VB6 · ASP · SQL Server
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="glass-panel">
+      <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Formation</h3>
+
+      <div class="edu-item">
+        <div class="edu-year">2004 — 2008</div>
+        <div class="edu-details">
+          <h3>Diplôme Universitaire de Technologie (DUT) en Informatique Industrielle</h3>
+          <p>Institut Supérieur des Sciences Appliquées et de Technologie de Sousse (ISSATS)</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-year">2004</div>
+        <div class="edu-details">
+          <h3>Baccalauréat — Section Technique (Mention Assez Bien)</h3>
+          <p>Lycée Secondaire de Téboulba</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
